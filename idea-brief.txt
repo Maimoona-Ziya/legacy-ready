@@ -1,0 +1,11 @@
+Build "Legacy Ready" using the official NitroStack TypeScript SDK (@nitrostack/core) only. No Python. The project must have package.json, src/index.ts, and modules/*.tools.ts files, and it must deploy on NitroStack Cloud.
+
+It helps Indian families organise life admin so they can access it in an emergency. It is a planning aid, not legal advice. Never store passwords, PINs, OTPs or full account numbers.
+
+Rules live in rules/readiness_rules.json. Asset types: bank account, fixed deposit, life insurance policy, mutual fund folio, demat account, EPF/UAN, PPF, NPS, property documents, phone/email/DigiLocker access. Gaps: nominee not set, policy number unknown to family, folio/UAN existence unknown to family, linked mobile not accessible to family, original documents location unknown. Death certificate copies is ONE family-level blocker listed at the top with the note "Most claims cannot start until certified copies are ready." Each gap has a weight, a plain-English problem, and a next action.
+
+Tools: add_asset, list_assets, readiness_score, list_blockers, simulate_day_one (groups the problems the family would face into Day 1, Week 1, Month 1, each with severity and fix).
+
+Widgets: a readiness dial with a 3-step guide (Add assets, Score, Blockers) and a Next suggestion, a blockers list with an icon and a "what to do next" line per gap, and a Day 1 / Week 1 / Month 1 timeline. Show the line "planning aid, not legal advice" on each widget.
+
+Mock data: 8 INR assets with fictional institutions (Sample Bank, Demo Co-operative Bank, Demo Life Insurance, Sample AMC, Sample EPFO Office, Demo NPS Trust, Demo Telecom) so the starting score is about 35%. No photos, use icons. Run typecheck, npm run build, and a real smoke test of readiness_score and list_blockers, and report the actual score.

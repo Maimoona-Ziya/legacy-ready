@@ -1,0 +1,130 @@
+{
+  "version": "1.0.0",
+  "product": "Legacy Ready",
+  "disclaimer": "Planning aid, not legal advice.",
+  "score_method": "Readiness % = closed gap weight / total gap weight x 100. Each asset contributes the gaps listed for its type; the family blocker contributes once.",
+  "family_blockers": [
+    {
+      "id": "death_certificate_copies",
+      "label": "Death certificate copies",
+      "field": "death_certificate_copies_ready",
+      "weight": 4,
+      "icon": "certificate",
+      "severity": "critical",
+      "timeline": "day1",
+      "pinned": true,
+      "problem": "No certified death certificate copies are ready, so banks, insurers and AMCs cannot start claims.",
+      "next_action": "Get several certified copies from the registrar's office and keep them in one safe family folder.",
+      "note": "Most claims cannot start until certified copies are ready."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "linked_mobile_inaccessible",
+      "label": "Linked mobile not accessible to family",
+      "field": "mobile_accessible_to_family",
+      "weight": 2,
+      "icon": "phone-off",
+      "severity": "high",
+      "timeline": "day1",
+      "problem": "OTPs go to a phone the family cannot open, so logins and claims stall on day one.",
+      "next_action": "Ask the institution to update the registered mobile to a number a trusted family member controls. Never share OTPs."
+    },
+    {
+      "id": "nominee_not_set",
+      "label": "Nominee not set",
+      "field": "nominee_set",
+      "weight": 3,
+      "icon": "user-x",
+      "severity": "high",
+      "timeline": "week1",
+      "problem": "No nominee is recorded, so the money may need a long legal succession process before anyone can claim it.",
+      "next_action": "Add a nominee through the institution's branch or official portal, then file the nomination receipt with the family papers."
+    },
+    {
+      "id": "policy_number_unknown",
+      "label": "Policy or receipt number unknown to family",
+      "field": "reference_known_to_family",
+      "weight": 2,
+      "icon": "hash",
+      "severity": "high",
+      "timeline": "week1",
+      "problem": "The family does not know the policy or receipt number, so the institution cannot be searched quickly.",
+      "next_action": "Write the reference number on the family card (never the password or PIN) and tell one trusted adult where it is kept."
+    },
+    {
+      "id": "folio_uan_existence_unknown",
+      "label": "Folio, UAN or PRAN existence unknown to family",
+      "field": "existence_known_to_family",
+      "weight": 3,
+      "icon": "search",
+      "severity": "high",
+      "timeline": "week1",
+      "problem": "The family does not know this investment exists, so it can stay unclaimed for years.",
+      "next_action": "Confirm the account with the account holder's latest statement or the registrar/EPFO/NPS portal, then record the reference."
+    },
+    {
+      "id": "original_documents_unknown",
+      "label": "Original documents location unknown",
+      "field": "documents_location_known",
+      "weight": 1,
+      "icon": "folder-missing",
+      "severity": "medium",
+      "timeline": "month1",
+      "problem": "Nobody knows where the original policies, deeds or certificates are kept.",
+      "next_action": "Write the storage place (for example, 'steel almirah, top drawer') in the family file and share it with one trusted adult."
+    }
+  ],
+  "asset_types": {
+    "bank-account": {
+      "label": "Bank account",
+      "icon": "bank",
+      "gaps": ["nominee_not_set", "linked_mobile_inaccessible", "original_documents_unknown"]
+    },
+    "fixed-deposit": {
+      "label": "Fixed deposit",
+      "icon": "piggy-bank",
+      "gaps": ["nominee_not_set", "policy_number_unknown", "original_documents_unknown"]
+    },
+    "life-insurance-policy": {
+      "label": "Life insurance policy",
+      "icon": "shield",
+      "gaps": ["nominee_not_set", "policy_number_unknown", "linked_mobile_inaccessible", "original_documents_unknown"]
+    },
+    "mutual-fund-folio": {
+      "label": "Mutual fund folio",
+      "icon": "chart",
+      "gaps": ["nominee_not_set", "folio_uan_existence_unknown", "linked_mobile_inaccessible"]
+    },
+    "demat-account": {
+      "label": "Demat account",
+      "icon": "candlestick",
+      "gaps": ["nominee_not_set", "folio_uan_existence_unknown", "linked_mobile_inaccessible"]
+    },
+    "epf-uan": {
+      "label": "EPF / UAN",
+      "icon": "briefcase",
+      "gaps": ["nominee_not_set", "folio_uan_existence_unknown", "linked_mobile_inaccessible"]
+    },
+    "ppf": {
+      "label": "PPF",
+      "icon": "coins",
+      "gaps": ["nominee_not_set", "policy_number_unknown", "original_documents_unknown"]
+    },
+    "nps": {
+      "label": "NPS",
+      "icon": "landmark",
+      "gaps": ["nominee_not_set", "folio_uan_existence_unknown", "linked_mobile_inaccessible"]
+    },
+    "property-documents": {
+      "label": "Property documents",
+      "icon": "home",
+      "gaps": ["original_documents_unknown"]
+    },
+    "phone-email-digilocker": {
+      "label": "Phone / email / DigiLocker",
+      "icon": "smartphone",
+      "gaps": ["linked_mobile_inaccessible"]
+    }
+  }
+}

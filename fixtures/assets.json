@@ -1,0 +1,96 @@
+{
+  "family": {
+    "family_name": "Sample Family (fictional)",
+    "death_certificate_copies_ready": false
+  },
+  "assets": [
+    {
+      "id": "ast_001",
+      "type": "bank-account",
+      "label": "Family Savings",
+      "institution": "Sample Bank",
+      "nominee_set": false,
+      "reference_known_to_family": false,
+      "existence_known_to_family": false,
+      "mobile_accessible_to_family": false,
+      "documents_location_known": true
+    },
+    {
+      "id": "ast_002",
+      "type": "fixed-deposit",
+      "label": "Family FD",
+      "institution": "Demo Co-operative Bank",
+      "nominee_set": false,
+      "reference_known_to_family": false,
+      "existence_known_to_family": false,
+      "mobile_accessible_to_family": false,
+      "documents_location_known": true
+    },
+    {
+      "id": "ast_003",
+      "type": "life-insurance-policy",
+      "label": "Papa Term Plan",
+      "institution": "Demo Life Insurance",
+      "nominee_set": true,
+      "reference_known_to_family": false,
+      "existence_known_to_family": false,
+      "mobile_accessible_to_family": true,
+      "documents_location_known": false
+    },
+    {
+      "id": "ast_004",
+      "type": "mutual-fund-folio",
+      "label": "Equity Folio",
+      "institution": "Sample AMC",
+      "nominee_set": false,
+      "reference_known_to_family": false,
+      "existence_known_to_family": false,
+      "mobile_accessible_to_family": true,
+      "documents_location_known": false
+    },
+    {
+      "id": "ast_005",
+      "type": "epf-uan",
+      "label": "EPF Account",
+      "institution": "Sample EPFO Office",
+      "nominee_set": false,
+      "reference_known_to_family": false,
+      "existence_known_to_family": true,
+      "mobile_accessible_to_family": false,
+      "documents_location_known": false
+    },
+    {
+      "id": "ast_006",
+      "type": "nps",
+      "label": "NPS Tier 1",
+      "institution": "Demo NPS Trust",
+      "nominee_set": false,
+      "reference_known_to_family": false,
+      "existence_known_to_family": true,
+      "mobile_accessible_to_family": false,
+      "documents_location_known": false
+    },
+    {
+      "id": "ast_007",
+      "type": "phone-email-digilocker",
+      "label": "Family Mobile and DigiLocker",
+      "institution": "Demo Telecom",
+      "nominee_set": false,
+      "reference_known_to_family": false,
+      "existence_known_to_family": false,
+      "mobile_accessible_to_family": true,
+      "documents_location_known": false
+    },
+    {
+      "id": "ast_008",
+      "type": "property-documents",
+      "label": "Hometown Flat Papers",
+      "institution": "Sample Bank Locker",
+      "nominee_set": false,
+      "reference_known_to_family": false,
+      "existence_known_to_family": false,
+      "mobile_accessible_to_family": false,
+      "documents_location_known": true
+    }
+  ]
+}
