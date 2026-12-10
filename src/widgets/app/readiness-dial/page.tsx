@@ -29,7 +29,7 @@ const card: React.CSSProperties = {
   color: '#0f172a',
   border: '1px solid #e2e8f0',
   borderRadius: 16,
-  padding: 20,
+  padding: 12,
   maxWidth: 480,
   boxSizing: 'border-box',
 };
@@ -53,8 +53,8 @@ export default function ReadinessDialWidget() {
 
   return (
     <div style={{ ...card, background: isDark ? '#0f172a' : '#ffffff', color: isDark ? '#f8fafc' : '#0f172a' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-        <svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label={`Readiness ${percentage}%`}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+        <svg width="90" height="90" viewBox="0 0 140 140" role="img" aria-label={`Readiness ${percentage}%`}>
           <circle cx="70" cy="70" r="54" fill="none" stroke="#e2e8f0" strokeWidth="14" />
           <circle
             cx="70"
@@ -80,8 +80,8 @@ export default function ReadinessDialWidget() {
         </div>
       </div>
 
-      <div style={{ marginTop: 18 }}>
-        <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 8 }}>Your 3-step guide</div>
+      <div style={{ marginTop: 10 }}>
+        <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 6 }}>Your 3-step guide</div>
         <ol style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', gap: 8 }}>
           {steps.map((step, i) => (
             <li
@@ -89,7 +89,7 @@ export default function ReadinessDialWidget() {
               style={{
                 flex: 1,
                 borderRadius: 10,
-                padding: '10px 8px',
+                padding: '6px 6px',
                 textAlign: 'center',
                 fontSize: 13,
                 border: `1px solid ${step.done ? BRAND : '#cbd5e1'}`,
@@ -105,13 +105,13 @@ export default function ReadinessDialWidget() {
       </div>
 
       {nextSuggestion && (
-        <div style={{ marginTop: 16, borderLeft: `4px solid ${BRAND}`, padding: '8px 12px', fontSize: 14 }}>
+        <div style={{ marginTop: 10, borderLeft: `4px solid ${BRAND}`, padding: '4px 10px', fontSize: 13 }}>
           <strong>Next: </strong>
           {nextSuggestion}
         </div>
       )}
 
-      <div style={{ marginTop: 14, fontSize: 12, opacity: 0.7 }}>{disclaimer}</div>
+      <div style={{ marginTop: 8, fontSize: 12, opacity: 0.7 }}>{disclaimer}</div>
     </div>
   );
 }
