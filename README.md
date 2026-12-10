@@ -1,68 +1,65 @@
-# NitroStack Starter Template
+# Legacy Ready
 
-Minimal template for learning NitroStack fundamentals with a calculator-focused
-MCP server and basic widgets.
+An MCP server that helps Indian families map their life admin (bank accounts, FDs, insurance, mutual funds, EPF/UAN, NPS, DigiLocker) while they are healthy, so that in an emergency the family does not start from zero.
 
-## What This Template Includes
+> Planning aid, not legal advice. Legacy Ready never stores passwords, PINs, OTPs or full account numbers. All demo data is fictional.
 
-- `calculator` module with tools, resources, and prompts
-- TypeScript + Zod validation setup
-- Widget-ready project structure
-- Production-friendly npm scripts
+**Live deployment:** https://legacy-ready-1-6b195bcd-maimoona-ziya-quadai.app.nitrocloud.ai
+**MCP endpoint:** https://legacy-ready-1-6b195bcd-maimoona-ziya-quadai.app.nitrocloud.ai/mcp
 
-## Quick Start
+## The problem
+After a death, families often cannot claim money because the nominee was never set, the policy number is unknown, the linked mobile number is not reachable for OTPs, or nobody knew an account existed. In India this can mean a long succession process or an unclaimed investment.
 
-```bash
-npx @nitrostack/cli init my-server --template typescript-starter
-cd my-server
-npm run dev
+## Why MCP
+The rules, the weights and the saved state live on the server. Any MCP client (Studio, ChatGPT, Claude) can call the same tools and render the same widgets, so the family's readiness picture is consistent everywhere.
+
+## Tools
+| Tool | What it does |
+|---|---|
+| `add-asset` | Save an asset: type, nickname, institution, nominee flag, where papers are kept, whether the family knows it exists |
+| `list-assets` | List saved assets, optionally filtered by type |
+| `readiness-score` | Weighted family readiness percentage with a 3-step guide (Add assets, Score, Blockers) |
+| `list-blockers` | Ranked gaps with a plain-English problem and next action; the death certificate blocker is always pinned first |
+| `simulate-day-one` | Timeline of the problems the family would face on Day 1, Week 1 and Month 1, each with severity and a fix |
+
+## Widgets
+- `readiness-dial`: score dial with the 3-step guide
+- `blockers-list`: ranked gaps with icons and "what to do next"
+- `day-one-timeline`: Day 1 / Week 1 / Month 1 problems
+
+## Built with NitroStack
+The server is built with the NitroStack TypeScript SDK (`@nitrostack/core`), developed in NitroStack Studio and deployed to NitroStack Cloud. Rules are held in a JSON file, so gaps and weights can be changed without code changes.
+
+## Architecture
+```
+src/            MCP server entry, modules (tools), widgets
+rules/          readiness rules: gap types, weights, plain-English problems, next actions
+fixtures/       fictional demo assets (Sample Bank, Demo Life Insurance, Sample AMC, ...)
+.env.example    optional NitroStack settings (no secrets)
 ```
 
-## Common Commands
-
-```bash
+## Install and run locally
+```
+npm install
 npm run dev
+```
+Open the project in NitroStack Studio (Add Server, Nitro Project) to run the tools and preview the widgets.
+
+```
 npm run build
 npm start
 ```
 
-## NitroStudio
+## Environment
+No secrets are required. `.env.example` lists optional NitroStack settings (log level, transport type, MCP protocol version). Copy it to `.env` only if you want to change them.
 
-NitroStudio is the recommended way to test and debug this template during
-development.
+## Usage
+1. Run `readiness-score` to see the family's readiness.
+2. Run `list-blockers` to see what to fix first.
+3. Run `simulate-day-one` to see what the family would face today.
+4. Use `add-asset` to record an asset and watch the score change.
 
-- Download: <https://nitrostack.ai/studio>
-- Studio: <https://nitrostack.ai/studio>
-
-## MCP protocol version (optional)
-
-This server runs in **`auto` mode by default**, dynamically serving both the new
-**2026-07-28** stateless spec and legacy 2025 JSON-RPC clients from a single endpoint.
-You can customize the wire revision via environment variable — no code changes are needed:
-
-```bash
-# default (when unset): serve both modern and legacy statelessly
-NITRO_MCP_PROTOCOL_VERSION=auto
-
-# new stateless spec only (strict mode)
-NITRO_MCP_PROTOCOL_VERSION=2026-07-28
-
-# legacy 2025 sessionful wire
-NITRO_MCP_PROTOCOL_VERSION=2025-06-18
-```
-
-See `.env.example` for details.
-
-## Links
-
-- Docs: <https://docs.nitrostack.ai>
-- Templates docs: <https://docs.nitrostack.ai/templates/01-starter-template>
-- Main repository: <https://github.com/nitrocloudofficial/nitrostack>
-
-## Community
-
-- Discord: <https://discord.gg/uVWey6UhuD>
-- X: <https://x.com/nitrostackai>
-- YouTube: <https://www.youtube.com/@nitrostackai>
-- LinkedIn: <https://linkedin.com/company/nitrostack-ai/>
-- GitHub: <https://github.com/nitrostackai>
+## Safety
+- Stores references and locations only, never credentials or full account numbers
+- Fictional institutions in all demo data
+- Planning aid, not legal advice
