@@ -117,9 +117,19 @@ export default function BlockersListWidget() {
             )}
 
             <div style={{ marginTop: 8, fontSize: 13 }}>{b.problem}</div>
-            <div style={{ marginTop: 8, fontSize: 13, background: '#eff6ff', borderRadius: 8, padding: '8px 10px' }}>
-              <strong style={{ color: brandColor }}>What to do next: </strong>
+            <div
+              style={{
+                marginTop: 8,
+                fontSize: 13,
+                background: isDark ? '#1e293b' : '#eff6ff',
+                color: isDark ? '#e2e8f0' : '#0f172a',
+                borderRadius: 8,
+                padding: '8px 10px',
+              }}
+            >
+              <strong style={{ color: isDark ? '#60a5fa' : brandColor }}>What to do next: </strong>
               {b.whatToDoNext}
+
             </div>
           </li>
         ))}
